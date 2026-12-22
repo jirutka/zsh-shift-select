@@ -47,6 +47,20 @@ function shift-select::deselect-and-input() {
 }
 zle -N shift-select::deselect-and-input
 
+# Deactivate the region, move the cursor to its beginning, or its end if called
+# as shift-select::collapse-right, and switch back to the main keymap.
+function shift-select::collapse() {
+	if [[ $WIDGET == *-right ]]; then
+		(( CURSOR = MARK > CURSOR ? MARK : CURSOR ))
+	else
+		(( CURSOR = MARK < CURSOR ? MARK : CURSOR ))
+	fi
+	zle deactivate-region -w
+	zle -K main
+}
+zle -N shift-select::collapse-left shift-select::collapse
+zle -N shift-select::collapse-right shift-select::collapse
+
 # If the selection region is not active, set the mark at the cursor position,
 # switch to the shift-select keymap, and call $WIDGET without 'shift-select::'
 # prefix. This function must be used only for shift-select::<widget> widgets.
@@ -100,4 +114,11 @@ function {
 	); do
 		bindkey -M shift-select ${terminfo[$kcap]:-$seq} $widget
 	done
+
+	# Bind both the normal and application mode sequences of the arrow keys;
+	# which one the terminal sends depends on whether smkx is enabled.
+	bindkey -M shift-select '^[[D' shift-select::collapse-left   # LeftArrow
+	bindkey -M shift-select '^[OD' shift-select::collapse-left   # LeftArrow
+	bindkey -M shift-select '^[[C' shift-select::collapse-right  # RightArrow
+	bindkey -M shift-select '^[OC' shift-select::collapse-right  # RightArrow
 }

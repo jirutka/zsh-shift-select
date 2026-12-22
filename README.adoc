@@ -38,6 +38,8 @@ _^^ The last four actions use kbd:[Shift + Option] instead of kbd:[Shift + Ct
 === List of keys defined in the `shift-select` keymap only:
 
 * kbd:[Delete] or kbd:[Backspace] – delete selected text
+* kbd:[Left Arrow] – deselect and move the cursor to the beginning of the selection
+* kbd:[Right Arrow] – deselect and move the cursor to the end of the selection
 
 If you want to add custom key bindings to manipulate with active selection, define them in the `shift-select` keymap (`bindkey -M shift-select ...`).
 
