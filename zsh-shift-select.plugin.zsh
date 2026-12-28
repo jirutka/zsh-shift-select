@@ -42,8 +42,9 @@ function shift-select::deselect-and-input() {
 	# Switch back to the main keymap (emacs).
 	zle -K main
 	# Push the typed keys back to the input stack, i.e. process them again,
-	# but now with the main keymap.
-	zle -U "$KEYS"
+	# but now with the main keymap. The "--" is needed, otherwise a single "-"
+	# would be taken as the end of options.
+	zle -U -- "$KEYS"
 }
 zle -N shift-select::deselect-and-input
 
